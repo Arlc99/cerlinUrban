@@ -1,12 +1,13 @@
 import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
-import { LucideMenu, LucideX } from '@lucide/angular';
+import { LucideMenu, LucideShoppingBag, LucideX } from '@lucide/angular';
+import { CartService } from '../../../core/services/cart.service';
 import { WhatsappIcon } from '../whatsapp-icon/whatsapp-icon';
 import { WhatsappService } from '../../../core/services/whatsapp.service';
 import { Logo } from '../logo/logo';
 
 @Component({
   selector: 'app-navbar',
-  imports: [LucideMenu, LucideX, WhatsappIcon, Logo],
+  imports: [LucideMenu, LucideShoppingBag, LucideX, WhatsappIcon, Logo],
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: {
     '(window:scroll)': 'onScroll()',
@@ -31,12 +32,12 @@ import { Logo } from '../logo/logo';
           <span>CERLIN<span class="text-muted">URBAN</span></span>
         </a>
 
-        <ul class="hidden items-center gap-8 md:flex">
+        <ul class="hidden items-center gap-6 xl:gap-8 lg:flex">
           @for (link of links; track link.href) {
             <li>
               <a
                 [href]="link.href"
-                class="inline-block text-sm font-semibold tracking-wider uppercase underline-offset-8 transition-all duration-300 ease-in-out hover:scale-105 hover:text-signal hover:underline"
+                class="inline-block text-sm font-semibold tracking-wider whitespace-nowrap uppercase underline-offset-8 transition-all duration-300 ease-in-out hover:scale-105 hover:text-signal hover:underline"
                 >{{ link.label }}</a
               >
             </li>
@@ -48,7 +49,7 @@ import { Logo } from '../logo/logo';
             [href]="wa.link()"
             target="_blank"
             rel="noopener noreferrer"
-            class="hidden items-center gap-2 rounded-xl border border-wa/50 bg-wa/30 text-white shadow-lg shadow-black/20 hover:-translate-y-1 hover:shadow-xl hover:shadow-black/30 active:scale-95 px-5 py-3 text-sm font-bold backdrop-blur-xl tracking-wider uppercase transition-all duration-300 ease-in-out hover:border-wa hover:bg-wa/50 md:inline-flex"
+            class="hidden items-center gap-2 whitespace-nowrap rounded-xl border border-wa/50 bg-wa/30 text-white shadow-lg shadow-black/20 hover:-translate-y-1 hover:shadow-xl hover:shadow-black/30 active:scale-95 px-5 py-3 text-sm font-bold backdrop-blur-xl tracking-wider uppercase transition-all duration-300 ease-in-out hover:border-wa hover:bg-wa/50 lg:inline-flex"
           >
             <app-whatsapp-icon class="size-4" />
             Consultar por WhatsApp
@@ -56,7 +57,19 @@ import { Logo } from '../logo/logo';
 
           <button
             type="button"
-            class="inline-flex size-11 items-center justify-center md:hidden"
+            class="relative inline-flex size-11 items-center justify-center rounded-xl border border-white/20 bg-white/5 backdrop-blur-xl transition-all duration-300 ease-in-out hover:border-white/50 hover:bg-white/15 active:scale-95"
+            [attr.aria-label]="'Abrir carrito, ' + cart.count() + ' productos'"
+            (click)="cart.open.set(true); open.set(false)"
+          >
+            <svg lucideShoppingBag class="size-5" aria-hidden="true"></svg>
+            @if (cart.count() > 0) {
+              <span class="absolute -top-1.5 -right-1.5 inline-flex min-w-5 items-center justify-center rounded-full bg-signal px-1 text-xs font-bold text-ink">{{ cart.count() }}</span>
+            }
+          </button>
+
+          <button
+            type="button"
+            class="inline-flex size-11 items-center justify-center lg:hidden"
             [attr.aria-expanded]="open()"
             aria-controls="menu-movil"
             [attr.aria-label]="open() ? 'Cerrar menú' : 'Abrir menú'"
@@ -72,7 +85,7 @@ import { Logo } from '../logo/logo';
       </nav>
 
       @if (open()) {
-        <div id="menu-movil" class="border-t border-white/10 bg-ink px-4 pt-2 pb-6 md:hidden">
+        <div id="menu-movil" class="border-t border-white/10 bg-ink px-4 pt-2 pb-6 lg:hidden">
           <ul class="flex flex-col">
             @for (link of links; track link.href) {
               <li>
@@ -101,6 +114,7 @@ import { Logo } from '../logo/logo';
 })
 export class Navbar {
   protected readonly wa = inject(WhatsappService);
+  protected readonly cart = inject(CartService);
   protected readonly open = signal(false);
   protected readonly solid = signal(false);
 

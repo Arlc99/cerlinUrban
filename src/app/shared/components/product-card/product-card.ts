@@ -1,13 +1,15 @@
 import { CurrencyPipe } from '@angular/common';
 import { ChangeDetectionStrategy, Component, inject, input } from '@angular/core';
 import { WhatsappIcon } from '../whatsapp-icon/whatsapp-icon';
+import { LucideShoppingBag } from '@lucide/angular';
+import { CartService } from '../../../core/services/cart.service';
 import { WhatsappService } from '../../../core/services/whatsapp.service';
 import { Collection, Product } from '../../../models/product.model';
 import { CapIllustration } from '../cap-illustration/cap-illustration';
 
 @Component({
   selector: 'app-product-card',
-  imports: [CapIllustration, CurrencyPipe, WhatsappIcon],
+  imports: [CapIllustration, CurrencyPipe, WhatsappIcon, LucideShoppingBag],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <article
@@ -66,15 +68,25 @@ import { CapIllustration } from '../cap-illustration/cap-illustration';
           }
         </ul>
 
-        <a
+        <div class="mt-auto flex flex-col gap-2">
+          <button
+            type="button"
+            class="inline-flex items-center justify-center gap-2 rounded-xl border border-white/25 bg-white/10 px-5 py-3.5 text-sm font-bold tracking-wider text-white uppercase shadow-lg shadow-black/20 backdrop-blur-xl transition-all duration-300 ease-in-out hover:-translate-y-1 hover:border-white/50 hover:bg-white/20 hover:shadow-xl hover:shadow-black/30 active:scale-95"
+            (click)="cart.add(product(), collection())"
+          >
+            <svg lucideShoppingBag class="size-4" aria-hidden="true"></svg>
+            Agregar al carrito
+          </button>
+          <a
           [href]="wa.productLink(product(), collection().name)"
           target="_blank"
           rel="noopener noreferrer"
-          class="mt-auto inline-flex items-center justify-center gap-2 rounded-xl border border-wa/50 bg-wa/30 text-white shadow-lg shadow-black/20 hover:-translate-y-1 hover:shadow-xl hover:shadow-black/30 active:scale-95 px-5 py-3.5 text-sm font-bold backdrop-blur-xl tracking-wider uppercase transition-all duration-300 ease-in-out hover:border-wa hover:bg-wa/50"
+          class="inline-flex items-center justify-center gap-2 rounded-xl border border-wa/50 bg-wa/30 text-white shadow-lg shadow-black/20 hover:-translate-y-1 hover:shadow-xl hover:shadow-black/30 active:scale-95 px-5 py-3.5 text-sm font-bold backdrop-blur-xl tracking-wider uppercase transition-all duration-300 ease-in-out hover:border-wa hover:bg-wa/50"
         >
           <app-whatsapp-icon class="size-4" />
           Consultar por WhatsApp
         </a>
+        </div>
       </div>
     </article>
   `,
@@ -83,4 +95,5 @@ export class ProductCard {
   readonly product = input.required<Product>();
   readonly collection = input.required<Collection>();
   protected readonly wa = inject(WhatsappService);
+  protected readonly cart = inject(CartService);
 }

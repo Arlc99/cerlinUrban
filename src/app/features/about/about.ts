@@ -1,9 +1,10 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { LucideFingerprint, LucideShieldCheck, LucideSparkles } from '@lucide/angular';
 import { Reveal } from '../../shared/directives/reveal';
 
 @Component({
   selector: 'app-about',
-  imports: [Reveal],
+  imports: [Reveal, LucideSparkles, LucideFingerprint, LucideShieldCheck],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <section id="nosotros" class="bg-storm py-20 text-ink sm:py-28">
@@ -46,13 +47,21 @@ import { Reveal } from '../../shared/directives/reveal';
             CerlinUrban es una marca de gorras enfocada en el estilo, la personalidad y la
             autenticidad. Cada diseño está pensado para que lo lleves a tu manera.
           </p>
-          <ul class="mt-8 divide-y divide-ink/30 border-y border-ink/30">
-            @for (v of values; track v.title) {
-              <li class="flex items-baseline gap-4 py-4">
-                <span class="w-32 shrink-0 font-display text-2xl tracking-wide uppercase">{{
-                  v.title
-                }}</span>
-                <span class="text-ink/85">{{ v.text }}</span>
+          <ul class="mt-8 grid gap-3">
+            @for (v of values; track v.title; let i = $index) {
+              <li
+                [appReveal]="i * 100"
+                class="flex items-start gap-4 rounded-[5px] border border-white/25 bg-ink/75 p-5 text-bone shadow-xl shadow-black/40 backdrop-blur-xl transition-all duration-300 ease-in-out hover:-translate-y-1 hover:border-white/50 hover:shadow-2xl hover:shadow-black/50"
+              >
+                <span class="inline-flex size-11 shrink-0 items-center justify-center rounded-[5px] border border-signal/50 bg-signal/20 text-signal">
+                  @switch (v.icon) {
+                    @case ('sparkles') { <svg lucideSparkles class="size-5" aria-hidden="true"></svg> }
+                    @case ('fingerprint') { <svg lucideFingerprint class="size-5" aria-hidden="true"></svg> }
+                    @case ('shield') { <svg lucideShieldCheck class="size-5" aria-hidden="true"></svg> }
+                  }
+                </span>
+                <div><h3 class="font-display text-2xl tracking-wide uppercase">{{ v.title }}</h3>
+                <p class="mt-1 text-sm text-muted">{{ v.text }}</p></div>
               </li>
             }
           </ul>
@@ -63,8 +72,8 @@ import { Reveal } from '../../shared/directives/reveal';
 })
 export class About {
   protected readonly values = [
-    { title: 'Estilo', text: 'Diseños que se notan sin esforzarse.' },
-    { title: 'Personalidad', text: 'Cada gorra cuenta algo de quien la lleva.' },
-    { title: 'Autenticidad', text: 'Ser tú, sin copiar a nadie.' },
+    { icon: 'sparkles', title: 'Estilo', text: 'Diseños que se notan sin esforzarse.' },
+    { icon: 'fingerprint', title: 'Personalidad', text: 'Cada gorra cuenta algo de quien la lleva.' },
+    { icon: 'shield', title: 'Autenticidad', text: 'Ser tú, sin copiar a nadie.' },
   ];
 }
