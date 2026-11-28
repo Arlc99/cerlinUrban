@@ -1,30 +1,38 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
-import { CapIllustration } from '../../shared/components/cap-illustration/cap-illustration';
 import { Reveal } from '../../shared/directives/reveal';
 
 @Component({
   selector: 'app-about',
-  imports: [CapIllustration, Reveal],
+  imports: [Reveal],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <section id="nosotros" class="bg-bone py-20 text-ink sm:py-28">
       <div class="mx-auto grid max-w-7xl items-center gap-12 px-4 sm:px-6 lg:grid-cols-2 lg:px-8">
-        <div appReveal class="grid grid-cols-6 grid-rows-2 gap-3" aria-hidden="true">
-          <div class="col-span-4 row-span-2 flex items-center bg-ink p-4">
-            <app-cap-illustration class="w-full" body="#ff4d1f" brim="#0c0c0d" accent="#f1ede4" />
-          </div>
-          <div class="col-span-2 flex items-center bg-signal p-2">
-            <app-cap-illustration
-              class="w-full"
-              body="#0c0c0d"
-              brim="#1b1b1e"
-              accent="#ff4d1f"
-              [flat]="true"
-            />
-          </div>
-          <div class="col-span-2 flex items-center bg-white p-2">
-            <app-cap-illustration class="w-full" body="#1f3556" brim="#16253d" accent="#f1ede4" />
-          </div>
+        <div appReveal class="grid aspect-[2/1] grid-cols-3 grid-rows-2 gap-2 sm:gap-3">
+          <img
+            src="images/brand/cerlin-negra.webp"
+            alt="Gorra negra con el logo de CerlinUrban bordado en blanco"
+            width="1200"
+            height="900"
+            loading="lazy"
+            class="col-span-2 row-span-2 size-full object-cover"
+          />
+          <img
+            src="images/brand/cerlin-blanca.webp"
+            alt="Gorra blanca con el logo de CerlinUrban bordado en negro"
+            width="1200"
+            height="900"
+            loading="lazy"
+            class="size-full object-cover"
+          />
+          <img
+            src="images/brand/cerlin-cafe-verde.webp"
+            alt="Gorra café con visera verde y el logo de CerlinUrban bordado en verde"
+            width="1200"
+            height="960"
+            loading="lazy"
+            class="size-full object-cover"
+          />
         </div>
 
         <div appReveal="120">
