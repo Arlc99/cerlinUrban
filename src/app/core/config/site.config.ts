@@ -26,5 +26,7 @@ export const SITE_CONFIG = {
 
   /** Foto principal del Hero (p. ej. 'images/hero.jpg'). Si es null se muestra una ilustración. */
   heroImage: 'images/collections/new-york/gorra_5.png' as string | null,
-  heroImageAlt: 'Gorra crema con visera verde oscuro de la colección New York',
+  /** Video 3D de la portada (fondo negro). Si es null se usa la foto o la ilustración. */
+  heroVideo: 'videos/gorra-3d-2.mp4' as string | null,
+  heroImageAlt: 'Gorra crema con visera verde oscuro girando en 3D',
 };

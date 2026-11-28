@@ -1,7 +1,11 @@
 import { CurrencyPipe } from '@angular/common';
-import { ChangeDetectionStrategy, Component, inject, input } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, inject, input } from '@angular/core';
 import { WhatsappIcon } from '../whatsapp-icon/whatsapp-icon';
-import { LucideShoppingBag } from '@lucide/angular';
+import { LucideHeart, LucideShoppingBag } from '@lucide/angular';
+import { FavoritesService } from '../../../core/services/favorites.service';
+import { ProductDetailService } from '../../../core/services/product-detail.service';
+import { ReviewsService } from '../../../core/services/reviews.service';
+import { StarRating } from '../star-rating/star-rating';
 import { CartService } from '../../../core/services/cart.service';
 import { WhatsappService } from '../../../core/services/whatsapp.service';
 import { Collection, Product } from '../../../models/product.model';
@@ -9,7 +13,7 @@ import { CapIllustration } from '../cap-illustration/cap-illustration';
 
 @Component({
   selector: 'app-product-card',
-  imports: [CapIllustration, CurrencyPipe, WhatsappIcon, LucideShoppingBag],
+  imports: [CapIllustration, CurrencyPipe, WhatsappIcon, LucideShoppingBag, LucideHeart, StarRating],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <article
@@ -36,9 +40,24 @@ import { CapIllustration } from '../cap-illustration/cap-illustration';
             />
           </div>
         }
+        <button
+          type="button"
+          class="absolute inset-0 size-full cursor-pointer"
+          [attr.aria-label]="'Ver detalle de ' + product().name"
+          (click)="detail.open(product(), collection())"
+        ></button>
+        <button
+          type="button"
+          class="absolute top-3 right-3 inline-flex size-10 items-center justify-center rounded-xl border border-white/30 bg-ink/60 backdrop-blur-xl transition-all duration-300 ease-in-out hover:scale-110 active:scale-90"
+          [attr.aria-pressed]="favorites.isLiked(product().id)"
+          [attr.aria-label]="favorites.isLiked(product().id) ? 'Quitar me gusta' : 'Me gusta'"
+          (click)="favorites.toggle(product().id)"
+        >
+          <svg lucideHeart [class]="favorites.isLiked(product().id) ? 'size-5 fill-signal text-signal' : 'size-5 text-white'" aria-hidden="true"></svg>
+        </button>
         @if (product().isNew) {
           <span
-            class="absolute top-3 left-3 bg-signal px-2 py-1 text-xs font-bold tracking-wider text-ink uppercase"
+            class="pointer-events-none absolute top-3 left-3 bg-signal px-2 py-1 text-xs font-bold tracking-wider text-ink uppercase"
             >Nuevo</span
           >
         }
@@ -47,8 +66,12 @@ import { CapIllustration } from '../cap-illustration/cap-illustration';
       <div class="flex flex-1 flex-col gap-4 border-t border-white/20 p-5">
         <div>
           <h3 class="font-display text-2xl leading-none tracking-wide uppercase">
-            {{ product().name }}
+            <button type="button" class="text-left uppercase transition-all duration-300 ease-in-out hover:text-signal" (click)="detail.open(product(), collection())">{{ product().name }}</button>
           </h3>
+          <div class="mt-2 flex items-center gap-2 text-xs text-muted">
+            <app-star-rating [value]="summary().average" />
+            {{ summary().count ? summary().average.toFixed(1) + ' (' + summary().count + ')' : 'Sin calificaciones' }}
+          </div>
           <p class="mt-2 text-sm text-muted">{{ product().description }}</p>
         </div>
 
@@ -96,4 +119,8 @@ export class ProductCard {
   readonly collection = input.required<Collection>();
   protected readonly wa = inject(WhatsappService);
   protected readonly cart = inject(CartService);
+  protected readonly detail = inject(ProductDetailService);
+  protected readonly favorites = inject(FavoritesService);
+  private readonly reviews = inject(ReviewsService);
+  protected readonly summary = computed(() => this.reviews.summary(this.product().id));
 }

@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
+import { ChangeDetectionStrategy, Component, ElementRef, afterNextRender, inject, viewChild } from '@angular/core';
 import { LucideArrowDown } from '@lucide/angular';
 import { SITE_CONFIG } from '../../core/config/site.config';
 import { WhatsappService } from '../../core/services/whatsapp.service';
@@ -57,7 +57,22 @@ import { Reveal } from '../../shared/directives/reveal';
         </div>
 
         <div appReveal="150" class="relative">
-          @if (heroImage; as src) {
+          @if (heroVideo; as video) {
+            <!-- Video 3D: el fondo negro del archivo desaparece con mix-blend-screen sobre el fondo oscuro -->
+            <div class="relative mx-auto w-full max-w-md lg:max-w-lg">
+              <video
+                #heroVid
+                class="aspect-square w-full object-cover mix-blend-screen [mask-composite:intersect] [-webkit-mask-composite:source-in] [mask-image:linear-gradient(to_right,transparent,#000_16%,#000_84%,transparent),linear-gradient(to_bottom,transparent,#000_12%,#000_88%,transparent)]"
+                [src]="video"
+                [attr.aria-label]="heroAlt"
+                autoplay
+                loop
+                muted
+                playsinline
+                preload="auto"
+              ></video>
+            </div>
+          } @else if (heroImage; as src) {
             <div class="group relative mx-auto max-w-md lg:max-w-lg">
               <img
                 [src]="src"
@@ -101,4 +116,16 @@ export class Hero {
   protected readonly wa = inject(WhatsappService);
   protected readonly heroImage = SITE_CONFIG.heroImage;
   protected readonly heroAlt = SITE_CONFIG.heroImageAlt;
+  protected readonly heroVideo = SITE_CONFIG.heroVideo;
+  private readonly vid = viewChild<ElementRef<HTMLVideoElement>>('heroVid');
+
+  constructor() {
+    afterNextRender(() => {
+      const video = this.vid()?.nativeElement;
+      if (!video) return;
+      // Angular no aplica el atributo "muted" de la plantilla como propiedad: sin esto algunos navegadores bloquean el autoplay.
+      video.muted = true;
+      video.play().catch(() => undefined);
+    });
+  }
 }
