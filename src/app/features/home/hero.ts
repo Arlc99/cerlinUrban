@@ -1,0 +1,105 @@
+import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
+import { LucideArrowDown } from '@lucide/angular';
+import { SITE_CONFIG } from '../../core/config/site.config';
+import { WhatsappService } from '../../core/services/whatsapp.service';
+import { CapIllustration } from '../../shared/components/cap-illustration/cap-illustration';
+import { WhatsappIcon } from '../../shared/components/whatsapp-icon/whatsapp-icon';
+import { Reveal } from '../../shared/directives/reveal';
+
+@Component({
+  selector: 'app-hero',
+  imports: [CapIllustration, LucideArrowDown, WhatsappIcon, Reveal],
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  template: `
+    <section id="inicio" class="relative isolate overflow-hidden bg-ink pt-16">
+      <!-- Palabra gigante de fondo -->
+      <p
+        aria-hidden="true"
+        class="pointer-events-none absolute inset-x-0 top-24 -z-10 text-center font-display text-[26vw] leading-none tracking-tight text-transparent select-none [-webkit-text-stroke:1px_rgb(255_255_255/0.09)] lg:top-16"
+      >
+        CERLINURBAN
+      </p>
+
+      <div
+        class="mx-auto grid min-h-[calc(100svh-4rem)] max-w-7xl items-center gap-8 px-4 py-12 sm:px-6 lg:grid-cols-[1.05fr_1fr] lg:px-8"
+      >
+        <div appReveal>
+          <p class="mb-5 text-sm font-bold tracking-[0.3em] text-signal uppercase">
+            Estilo urbano
+          </p>
+          <h1 class="font-display text-6xl leading-[0.95] uppercase sm:text-7xl lg:text-8xl">
+            Tu estilo.<br />
+            Tu actitud.<br />
+            <span class="text-signal">Tu gorra.</span>
+          </h1>
+          <p class="mt-6 max-w-md text-lg text-muted">
+            Descubre los diseños que representan tu personalidad. Encuentra tu próximo estilo con
+            CerlinUrban.
+          </p>
+          <div class="mt-9 flex flex-col gap-3 sm:flex-row">
+            <a
+              href="#catalogo"
+              class="inline-flex items-center justify-center gap-2 bg-signal px-7 py-4 font-bold tracking-wider text-ink uppercase transition duration-200 hover:-translate-y-0.5 hover:bg-bone"
+            >
+              Explorar colección
+              <svg lucideArrowDown class="size-5" aria-hidden="true"></svg>
+            </a>
+            <a
+              [href]="wa.link()"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center justify-center gap-2 bg-wa px-7 py-4 font-bold tracking-wider text-ink uppercase transition duration-200 hover:-translate-y-0.5 hover:bg-wa-dark"
+            >
+              <app-whatsapp-icon class="size-5" />
+              Contáctanos por WhatsApp
+            </a>
+          </div>
+        </div>
+
+        <div appReveal="150" class="relative">
+          @if (heroImage; as src) {
+            <div class="group relative mx-auto max-w-md lg:max-w-lg">
+              <div class="absolute top-4 -right-3 -bottom-4 left-4 -z-10 bg-signal sm:-right-4"></div>
+              <img
+                [src]="src"
+                [alt]="heroAlt"
+                width="612"
+                height="862"
+                fetchpriority="high"
+                class="aspect-[4/5] w-full object-cover object-[50%_45%]"
+              />
+              <p
+                class="absolute -bottom-3 left-4 bg-ink px-3 py-1.5 text-xs font-bold tracking-widest uppercase"
+              >
+                Colección New York
+              </p>
+            </div>
+          } @else {
+            <div class="relative mx-auto max-w-xl">
+              <div class="absolute top-4 -right-3 -bottom-4 left-4 -z-10 bg-signal sm:-right-4"></div>
+              <div class="bg-bone p-6 pb-10 sm:p-10">
+                <app-cap-illustration
+                  class="w-full -rotate-6 transition duration-500 hover:rotate-0 hover:scale-105"
+                  body="#1b1b1e"
+                  brim="#0c0c0d"
+                  accent="#ff4d1f"
+                  label="Gorra negra CerlinUrban"
+                />
+              </div>
+              <p
+                class="absolute -bottom-3 left-4 bg-ink px-3 py-1.5 text-xs font-bold tracking-widest uppercase"
+              >
+                Nueva temporada
+              </p>
+            </div>
+          }
+        </div>
+      </div>
+    </section>
+  `,
+})
+export class Hero {
+  protected readonly wa = inject(WhatsappService);
+  protected readonly heroImage = SITE_CONFIG.heroImage;
+  protected readonly heroAlt = SITE_CONFIG.heroImageAlt;
+}

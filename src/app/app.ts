@@ -1,0 +1,20 @@
+import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { Home } from './features/home/home';
+import { Footer } from './shared/components/footer/footer';
+import { Navbar } from './shared/components/navbar/navbar';
+import { WhatsappButton } from './shared/components/whatsapp-button/whatsapp-button';
+
+@Component({
+  selector: 'app-root',
+  imports: [Navbar, Home, Footer, WhatsappButton],
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  template: `
+    <app-navbar />
+    <main>
+      <app-home />
+    </main>
+    <app-footer />
+    <app-whatsapp-button />
+  `,
+})
+export class App {}

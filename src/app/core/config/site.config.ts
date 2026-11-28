@@ -1,0 +1,30 @@
+export interface SocialLink {
+  label: string;
+  url: string;
+  icon: 'instagram' | 'tiktok' | 'facebook';
+}
+
+export const SITE_CONFIG = {
+  brand: 'CerlinUrban',
+
+  whatsapp: {
+    /** Número en formato internacional (57 = Colombia), sin "+" ni espacios. */
+    number: '573142100069',
+    defaultMessage: 'Hola, quiero información sobre las gorras de CerlinUrban.',
+  },
+
+  /** Redes sociales. REEMPLAZAR las URL por los perfiles oficiales; las vacías no se muestran. */
+  social: [
+    { label: 'Instagram', url: 'https://www.instagram.com/', icon: 'instagram' },
+    { label: 'TikTok', url: 'https://www.tiktok.com/', icon: 'tiktok' },
+    { label: 'Facebook', url: 'https://www.facebook.com/', icon: 'facebook' },
+  ] as SocialLink[],
+
+  /** 'local' usa src/app/data/products.data.ts; 'api' consulta `${apiUrl}/products`. */
+  dataSource: 'local' as 'local' | 'api',
+  apiUrl: '/api',
+
+  /** Foto principal del Hero (p. ej. 'images/hero.jpg'). Si es null se muestra una ilustración. */
+  heroImage: 'images/collections/new-york/gorra_5.png' as string | null,
+  heroImageAlt: 'Gorra crema con visera verde oscuro de la colección New York',
+};
