@@ -30,7 +30,7 @@ import { Reveal } from '../../shared/directives/reveal';
                   [href]="wa.productLink(p, collectionName(p.collectionId))"
                   target="_blank"
                   rel="noopener noreferrer"
-                  class="group relative flex aspect-[3/4] flex-col justify-between overflow-hidden p-6 transition duration-300 hover:-translate-y-1 md:aspect-[4/5]"
+                  class="group relative flex aspect-[3/4] flex-col justify-between overflow-hidden rounded-xl p-6 transition-all duration-300 ease-in-out hover:-translate-y-1 md:aspect-[4/5]"
                   [style.background-color]="p.colors.body"
                   [style.color]="p.image ? '#f1ede4' : textOn(p.colors.body)"
                   [attr.aria-label]="'Consultar por ' + p.name"
@@ -39,7 +39,7 @@ import { Reveal } from '../../shared/directives/reveal';
                     <span class="font-display text-3xl tracking-wide uppercase">{{ p.name }}</span>
                     <svg
                       lucideArrowUpRight
-                      class="size-7 transition duration-300 group-hover:translate-x-1 group-hover:-translate-y-1"
+                      class="size-7 transition-all duration-300 ease-in-out group-hover:translate-x-1 group-hover:-translate-y-1"
                       aria-hidden="true"
                     ></svg>
                   </div>
@@ -77,7 +77,7 @@ import { Reveal } from '../../shared/directives/reveal';
           <a
             href="#catalogo"
             appReveal
-            class="mt-10 inline-block border-b-2 border-signal pb-1 font-bold tracking-wider uppercase transition hover:text-signal"
+            class="mt-10 inline-block border-b-2 border-signal pb-1 font-bold tracking-wider uppercase transition-all duration-300 ease-in-out hover:text-signal"
             >Ver toda la colección</a
           >
         </div>

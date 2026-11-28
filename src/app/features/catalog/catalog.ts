@@ -16,7 +16,10 @@ interface CollectionGroup {
   imports: [ProductCard, Reveal, CurrencyPipe],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <section id="catalogo" class="bg-ink py-20 sm:py-28">
+    <section id="catalogo" class="relative isolate overflow-hidden bg-ink py-20 sm:py-28">
+      <div class="pointer-events-none absolute -top-24 -left-24 -z-10 size-96 rounded-full bg-signal/30 blur-3xl" aria-hidden="true"></div>
+      <div class="pointer-events-none absolute top-1/2 -right-32 -z-10 size-96 rounded-full bg-wa/20 blur-3xl" aria-hidden="true"></div>
+      <div class="pointer-events-none absolute -bottom-24 left-1/3 -z-10 size-96 rounded-full bg-storm/40 blur-3xl" aria-hidden="true"></div>
       <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div appReveal>
           <p class="mb-3 text-sm font-bold tracking-[0.3em] text-signal uppercase">Catálogo</p>
@@ -52,9 +55,9 @@ interface CollectionGroup {
                 <p class="mt-4 max-w-md text-muted">{{ g.collection.description }}</p>
               </div>
 
-              <ul class="grid grid-cols-3 gap-px bg-white/15" aria-label="Precios por cantidad">
+              <ul class="grid grid-cols-3 divide-x divide-white/20 overflow-hidden rounded-xl border border-white/25 bg-white/10 backdrop-blur-xl" aria-label="Precios por cantidad">
                 @for (t of g.collection.priceTiers; track t.quantity) {
-                  <li class="bg-ink px-5 py-4 text-center">
+                  <li class="px-5 py-4 text-center">
                     <p class="font-display text-3xl text-signal">
                       {{ t.unitPrice | currency: 'COP' : 'symbol-narrow' : '1.0-0' }}
                     </p>
@@ -109,10 +112,10 @@ export class Catalog {
 
   protected chip(on: boolean): string {
     return (
-      'border px-4 py-2.5 text-sm font-bold tracking-wider uppercase transition duration-200 ' +
+      'rounded-xl border px-5 py-3 text-sm font-bold shadow-lg shadow-black/20 backdrop-blur-xl hover:-translate-y-1 hover:shadow-xl active:scale-95 tracking-wider uppercase transition-all duration-300 ease-in-out ' +
       (on
-        ? 'border-signal bg-signal text-ink'
-        : 'border-white/25 hover:border-bone hover:bg-bone hover:text-ink')
+        ? 'border-signal bg-signal/90 text-ink'
+        : 'border-white/20 bg-white/5 hover:border-white/40 hover:bg-white/15')
     );
   }
 }

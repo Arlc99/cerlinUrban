@@ -26,7 +26,7 @@ import { Logo } from '../logo/logo';
           <ul class="space-y-2 text-sm">
             @for (link of links; track link.href) {
               <li>
-                <a [href]="link.href" class="transition hover:text-signal">{{ link.label }}</a>
+                <a [href]="link.href" class="inline-block underline-offset-4 transition-all duration-300 ease-in-out hover:translate-x-1 hover:text-signal hover:underline">{{ link.label }}</a>
               </li>
             }
           </ul>
@@ -38,7 +38,7 @@ import { Logo } from '../logo/logo';
             [href]="wa.link()"
             target="_blank"
             rel="noopener noreferrer"
-            class="inline-flex items-center gap-2 text-sm transition hover:text-wa"
+            class="inline-flex items-center gap-2 text-sm transition-all duration-300 ease-in-out hover:text-wa"
           >
             <app-whatsapp-icon class="size-4" />
             Escríbenos por WhatsApp
@@ -53,7 +53,7 @@ import { Logo } from '../logo/logo';
                     target="_blank"
                     rel="noopener noreferrer"
                     [attr.aria-label]="s.label"
-                    class="inline-flex size-10 items-center justify-center border border-white/20 transition hover:border-signal hover:bg-signal hover:text-ink"
+                    class="inline-flex size-10 items-center justify-center border border-white/20 transition-all duration-300 ease-in-out hover:scale-110 hover:border-signal hover:bg-signal hover:text-ink"
                   >
                     <svg viewBox="0 0 24 24" class="size-5" fill="currentColor" aria-hidden="true">
                       @switch (s.icon) {
@@ -83,7 +83,17 @@ import { Logo } from '../logo/logo';
       </div>
 
       <div class="border-t border-white/10 px-4 py-5 text-center text-xs text-muted">
-        © {{ year }} CerlinUrban. Todos los derechos reservados.
+        <p>© {{ year }} CerlinUrban. Todos los derechos reservados.</p>
+        <p class="mt-2 text-[11px]">
+          Crea tu marca empresarial, descubre más en
+          <a
+            href="https://jualu.vercel.app/"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="font-semibold text-bone underline-offset-2 transition-all duration-300 ease-in-out hover:text-signal hover:underline"
+            >&#64;jualu</a
+          >
+        </p>
       </div>
     </footer>
   `,

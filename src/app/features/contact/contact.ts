@@ -20,7 +20,7 @@ import { Reveal } from '../../shared/directives/reveal';
           [href]="wa.link()"
           target="_blank"
           rel="noopener noreferrer"
-          class="mt-10 inline-flex items-center gap-3 bg-wa px-8 py-5 text-lg font-bold tracking-wider text-ink uppercase transition duration-200 hover:-translate-y-1 hover:bg-wa-dark"
+          class="mt-10 inline-flex items-center gap-3 rounded-xl border border-wa/50 bg-wa/30 text-white shadow-lg shadow-black/20 hover:-translate-y-1 hover:shadow-xl hover:shadow-black/30 active:scale-95 px-10 py-6 text-lg font-bold backdrop-blur-xl tracking-wider uppercase transition-all duration-300 ease-in-out hover:-translate-y-1 hover:border-wa hover:bg-wa/50"
         >
           <app-whatsapp-icon class="size-6" />
           Escribir por WhatsApp

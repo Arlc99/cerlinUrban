@@ -14,7 +14,7 @@ import { Logo } from '../logo/logo';
   },
   template: `
     <header
-      class="fixed inset-x-0 top-0 z-40 transition duration-300"
+      class="fixed inset-x-0 top-0 z-40 transition-all duration-300 ease-in-out"
       [class]="solid() || open() ? 'bg-ink/95 shadow-lg shadow-black/30 backdrop-blur' : 'bg-transparent'"
     >
       <nav
@@ -23,7 +23,7 @@ import { Logo } from '../logo/logo';
       >
         <a
           href="#inicio"
-          class="flex items-center gap-2.5 font-display text-2xl tracking-wider"
+          class="flex items-center gap-2.5 font-display text-2xl tracking-wider transition-all duration-300 ease-in-out hover:opacity-70"
           aria-label="CerlinUrban, ir al inicio"
           (click)="open.set(false)"
         >
@@ -36,7 +36,7 @@ import { Logo } from '../logo/logo';
             <li>
               <a
                 [href]="link.href"
-                class="text-sm font-semibold tracking-wider uppercase transition hover:text-signal"
+                class="inline-block text-sm font-semibold tracking-wider uppercase underline-offset-8 transition-all duration-300 ease-in-out hover:scale-105 hover:text-signal hover:underline"
                 >{{ link.label }}</a
               >
             </li>
@@ -48,7 +48,7 @@ import { Logo } from '../logo/logo';
             [href]="wa.link()"
             target="_blank"
             rel="noopener noreferrer"
-            class="hidden items-center gap-2 bg-wa px-4 py-2.5 text-sm font-bold tracking-wider text-ink uppercase transition duration-200 hover:bg-wa-dark md:inline-flex"
+            class="hidden items-center gap-2 rounded-xl border border-wa/50 bg-wa/30 text-white shadow-lg shadow-black/20 hover:-translate-y-1 hover:shadow-xl hover:shadow-black/30 active:scale-95 px-5 py-3 text-sm font-bold backdrop-blur-xl tracking-wider uppercase transition-all duration-300 ease-in-out hover:border-wa hover:bg-wa/50 md:inline-flex"
           >
             <app-whatsapp-icon class="size-4" />
             Consultar por WhatsApp
@@ -78,7 +78,7 @@ import { Logo } from '../logo/logo';
               <li>
                 <a
                   [href]="link.href"
-                  class="block border-b border-white/10 py-4 font-display text-3xl tracking-wide uppercase"
+                  class="block border-b border-white/10 py-4 font-display text-3xl tracking-wide uppercase transition-all duration-300 ease-in-out hover:pl-2 hover:text-signal"
                   (click)="open.set(false)"
                   >{{ link.label }}</a
                 >
@@ -89,7 +89,7 @@ import { Logo } from '../logo/logo';
             [href]="wa.link()"
             target="_blank"
             rel="noopener noreferrer"
-            class="mt-6 flex items-center justify-center gap-2 bg-wa px-4 py-3.5 font-bold tracking-wider text-ink uppercase"
+            class="mt-6 flex items-center justify-center gap-2 rounded-xl border border-wa/50 bg-wa/30 text-white shadow-lg shadow-black/20 hover:-translate-y-1 hover:shadow-xl hover:shadow-black/30 active:scale-95 px-5 py-4 font-bold backdrop-blur-xl tracking-wider uppercase"
           >
             <app-whatsapp-icon class="size-5" />
             Consultar por WhatsApp

@@ -10,7 +10,9 @@ import { CapIllustration } from '../cap-illustration/cap-illustration';
   imports: [CapIllustration, CurrencyPipe, WhatsappIcon],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <article class="group flex h-full flex-col">
+    <article
+      class="group flex h-full flex-col overflow-hidden rounded-xl border border-white/25 bg-white/10 shadow-xl shadow-black/30 backdrop-blur-xl transition-all duration-300 ease-in-out hover:-translate-y-1 hover:border-white/50"
+    >
       <div class="relative aspect-[4/5] overflow-hidden bg-bone">
         @if (product().image; as src) {
           <img
@@ -40,7 +42,7 @@ import { CapIllustration } from '../cap-illustration/cap-illustration';
         }
       </div>
 
-      <div class="flex flex-1 flex-col gap-4 border-x border-b border-white/10 bg-ink-2 p-5">
+      <div class="flex flex-1 flex-col gap-4 border-t border-white/20 p-5">
         <div>
           <h3 class="font-display text-2xl leading-none tracking-wide uppercase">
             {{ product().name }}
@@ -53,9 +55,9 @@ import { CapIllustration } from '../cap-illustration/cap-illustration';
           <span class="font-semibold">{{ product().colorNames.join(' · ') }}</span>
         </p>
 
-        <ul class="grid grid-cols-3 gap-px bg-white/10 text-center" aria-label="Precios por cantidad">
+        <ul class="grid grid-cols-3 divide-x divide-white/20 overflow-hidden rounded-xl border border-white/20 bg-white/5 text-center" aria-label="Precios por cantidad">
           @for (t of collection().priceTiers; track t.quantity) {
-            <li class="bg-ink-2 py-2">
+            <li class="py-2">
               <p class="text-xs text-muted">{{ t.quantity }} {{ t.quantity === 1 ? 'und' : 'o más' }}</p>
               <p class="font-semibold text-signal">
                 {{ t.unitPrice | currency: 'COP' : 'symbol-narrow' : '1.0-0' }}
@@ -68,7 +70,7 @@ import { CapIllustration } from '../cap-illustration/cap-illustration';
           [href]="wa.productLink(product(), collection().name)"
           target="_blank"
           rel="noopener noreferrer"
-          class="mt-auto inline-flex items-center justify-center gap-2 bg-wa px-4 py-3 text-sm font-bold tracking-wider text-ink uppercase transition duration-200 hover:bg-wa-dark"
+          class="mt-auto inline-flex items-center justify-center gap-2 rounded-xl border border-wa/50 bg-wa/30 text-white shadow-lg shadow-black/20 hover:-translate-y-1 hover:shadow-xl hover:shadow-black/30 active:scale-95 px-5 py-3.5 text-sm font-bold backdrop-blur-xl tracking-wider uppercase transition-all duration-300 ease-in-out hover:border-wa hover:bg-wa/50"
         >
           <app-whatsapp-icon class="size-4" />
           Consultar por WhatsApp

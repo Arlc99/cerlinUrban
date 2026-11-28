@@ -39,7 +39,7 @@ import { Reveal } from '../../shared/directives/reveal';
           <div class="mt-9 flex flex-col gap-3 sm:flex-row">
             <a
               href="#catalogo"
-              class="inline-flex items-center justify-center gap-2 bg-signal px-7 py-4 font-bold tracking-wider text-ink uppercase transition duration-200 hover:-translate-y-0.5 hover:bg-bone"
+              class="inline-flex items-center justify-center gap-2 rounded-xl border border-signal/50 bg-signal/30 text-white shadow-lg shadow-black/20 hover:-translate-y-1 hover:shadow-xl hover:shadow-black/30 active:scale-95 px-8 py-5 font-bold tracking-wider uppercase backdrop-blur-xl transition-all duration-300 ease-in-out hover:border-signal hover:bg-signal/50"
             >
               Explorar colección
               <svg lucideArrowDown class="size-5" aria-hidden="true"></svg>
@@ -48,7 +48,7 @@ import { Reveal } from '../../shared/directives/reveal';
               [href]="wa.link()"
               target="_blank"
               rel="noopener noreferrer"
-              class="inline-flex items-center justify-center gap-2 bg-wa px-7 py-4 font-bold tracking-wider text-ink uppercase transition duration-200 hover:-translate-y-0.5 hover:bg-wa-dark"
+              class="inline-flex items-center justify-center gap-2 rounded-xl border border-wa/50 bg-wa/30 text-white shadow-lg shadow-black/20 hover:-translate-y-1 hover:shadow-xl hover:shadow-black/30 active:scale-95 px-8 py-5 font-bold backdrop-blur-xl tracking-wider uppercase transition-all duration-300 ease-in-out hover:border-wa hover:bg-wa/50"
             >
               <app-whatsapp-icon class="size-5" />
               Contáctanos por WhatsApp
@@ -59,14 +59,13 @@ import { Reveal } from '../../shared/directives/reveal';
         <div appReveal="150" class="relative">
           @if (heroImage; as src) {
             <div class="group relative mx-auto max-w-md lg:max-w-lg">
-              <div class="absolute top-4 -right-3 -bottom-4 left-4 -z-10 bg-signal sm:-right-4"></div>
               <img
                 [src]="src"
                 [alt]="heroAlt"
                 width="612"
                 height="862"
                 fetchpriority="high"
-                class="aspect-[4/5] w-full object-cover object-[50%_45%]"
+                class="aspect-[4/5] w-full rounded-xl object-cover object-[50%_45%]"
               />
               <p
                 class="absolute -bottom-3 left-4 bg-ink px-3 py-1.5 text-xs font-bold tracking-widest uppercase"

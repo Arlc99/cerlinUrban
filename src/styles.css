@@ -1,12 +1,13 @@
 @import 'tailwindcss';
 
 @theme {
-  --color-ink: #0c0c0d;
-  --color-ink-2: #17171a;
+  --color-ink: #1a1b1f;
+  --color-ink-2: #24262b;
+  --color-storm: #737a85;
   --color-bone: #f1ede4;
-  --color-signal: #ff4d1f;
-  --color-wa: #2fcf6b;
-  --color-wa-dark: #1fae55;
+  --color-signal: #ff5f00;
+  --color-wa: #25d366;
+  --color-wa-dark: #1ca853;
   --color-muted: #a8a49b;
   --font-display: 'Anton', 'Impact', 'Arial Narrow', sans-serif;
   --font-sans: 'Space Grotesk', system-ui, -apple-system, 'Segoe UI', sans-serif;

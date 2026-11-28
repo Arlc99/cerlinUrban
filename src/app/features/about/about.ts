@@ -6,7 +6,7 @@ import { Reveal } from '../../shared/directives/reveal';
   imports: [Reveal],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <section id="nosotros" class="bg-bone py-20 text-ink sm:py-28">
+    <section id="nosotros" class="bg-storm py-20 text-ink sm:py-28">
       <div class="mx-auto grid max-w-7xl items-center gap-12 px-4 sm:px-6 lg:grid-cols-2 lg:px-8">
         <div appReveal class="grid aspect-[2/1] grid-cols-3 grid-rows-2 gap-2 sm:gap-3">
           <img
@@ -15,7 +15,7 @@ import { Reveal } from '../../shared/directives/reveal';
             width="1200"
             height="900"
             loading="lazy"
-            class="col-span-2 row-span-2 size-full object-cover"
+            class="col-span-2 row-span-2 size-full rounded-xl object-cover"
           />
           <img
             src="images/brand/cerlin-blanca.webp"
@@ -23,7 +23,7 @@ import { Reveal } from '../../shared/directives/reveal';
             width="1200"
             height="900"
             loading="lazy"
-            class="size-full object-cover"
+            class="size-full rounded-xl object-cover"
           />
           <img
             src="images/brand/cerlin-cafe-verde.webp"
@@ -31,28 +31,28 @@ import { Reveal } from '../../shared/directives/reveal';
             width="1200"
             height="960"
             loading="lazy"
-            class="size-full object-cover"
+            class="size-full rounded-xl object-cover"
           />
         </div>
 
         <div appReveal="120">
-          <p class="mb-4 text-sm font-bold tracking-[0.3em] text-[#c63a12] uppercase">
+          <p class="mb-4 text-sm font-bold tracking-[0.3em] text-ink uppercase">
             Sobre nosotros
           </p>
           <h2 class="font-display text-5xl leading-[1] uppercase sm:text-6xl">
             Más que una gorra, una forma de expresarte
           </h2>
-          <p class="mt-6 max-w-lg text-lg text-ink/75">
+          <p class="mt-6 max-w-lg text-lg text-ink/85">
             CerlinUrban es una marca de gorras enfocada en el estilo, la personalidad y la
             autenticidad. Cada diseño está pensado para que lo lleves a tu manera.
           </p>
-          <ul class="mt-8 divide-y divide-ink/15 border-y border-ink/15">
+          <ul class="mt-8 divide-y divide-ink/30 border-y border-ink/30">
             @for (v of values; track v.title) {
               <li class="flex items-baseline gap-4 py-4">
                 <span class="w-32 shrink-0 font-display text-2xl tracking-wide uppercase">{{
                   v.title
                 }}</span>
-                <span class="text-ink/70">{{ v.text }}</span>
+                <span class="text-ink/85">{{ v.text }}</span>
               </li>
             }
           </ul>
