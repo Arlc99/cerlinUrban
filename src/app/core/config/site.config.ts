@@ -2,6 +2,8 @@ export interface SocialLink {
   label: string;
   url: string;
   icon: 'instagram' | 'tiktok' | 'facebook';
+  /** Usuario visible, p. ej. '@cerlinurban'. */
+  handle?: string;
 }
 
 export const SITE_CONFIG = {
@@ -15,7 +17,7 @@ export const SITE_CONFIG = {
 
   /** Redes sociales. REEMPLAZAR las URL por los perfiles oficiales; las vacías no se muestran. */
   social: [
-    { label: 'Instagram', url: 'https://www.instagram.com/', icon: 'instagram' },
+    { label: 'Instagram', url: 'https://www.instagram.com/cerlinurban/', icon: 'instagram', handle: '@cerlinurban' },
     { label: 'TikTok', url: 'https://www.tiktok.com/', icon: 'tiktok' },
     { label: 'Facebook', url: 'https://www.facebook.com/', icon: 'facebook' },
   ] as SocialLink[],

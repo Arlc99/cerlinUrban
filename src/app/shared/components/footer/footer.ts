@@ -2,11 +2,12 @@ import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { WhatsappIcon } from '../whatsapp-icon/whatsapp-icon';
 import { SITE_CONFIG } from '../../../core/config/site.config';
 import { WhatsappService } from '../../../core/services/whatsapp.service';
+import { InstagramIcon } from '../instagram-icon/instagram-icon';
 import { Logo } from '../logo/logo';
 
 @Component({
   selector: 'app-footer',
-  imports: [WhatsappIcon, Logo],
+  imports: [WhatsappIcon, InstagramIcon, Logo],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <footer class="border-t border-white/10 bg-ink">
@@ -43,6 +44,18 @@ import { Logo } from '../logo/logo';
             <app-whatsapp-icon class="size-4" />
             Escríbenos por WhatsApp
           </a>
+
+          @if (instagram; as ig) {
+            <a
+              [href]="ig.url"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="mt-3 inline-flex items-center gap-2 text-sm transition-all duration-300 ease-in-out hover:text-signal"
+            >
+              <app-instagram-icon class="size-4" />
+              Síguenos en Instagram <span class="font-semibold">{{ ig.handle }}</span>
+            </a>
+          }
 
           @if (social.length) {
             <ul class="mt-6 flex gap-3">
@@ -100,6 +113,7 @@ import { Logo } from '../logo/logo';
 })
 export class Footer {
   protected readonly wa = inject(WhatsappService);
+  protected readonly instagram = SITE_CONFIG.social.find((s) => s.icon === 'instagram' && s.url);
   protected readonly social = SITE_CONFIG.social.filter((s) => !!s.url);
   protected readonly year = new Date().getFullYear();
   protected readonly links = [
