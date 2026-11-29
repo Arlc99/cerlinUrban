@@ -1,13 +1,15 @@
 import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
 import { LucideMenu, LucideShoppingBag, LucideX } from '@lucide/angular';
 import { CartService } from '../../../core/services/cart.service';
+import { SITE_CONFIG } from '../../../core/config/site.config';
+import { InstagramIcon } from '../instagram-icon/instagram-icon';
 import { WhatsappIcon } from '../whatsapp-icon/whatsapp-icon';
 import { WhatsappService } from '../../../core/services/whatsapp.service';
 import { Logo } from '../logo/logo';
 
 @Component({
   selector: 'app-navbar',
-  imports: [LucideMenu, LucideShoppingBag, LucideX, WhatsappIcon, Logo],
+  imports: [LucideMenu, LucideShoppingBag, LucideX, WhatsappIcon, InstagramIcon, Logo],
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: {
     '(window:scroll)': 'onScroll()',
@@ -45,6 +47,19 @@ import { Logo } from '../logo/logo';
         </ul>
 
         <div class="flex items-center gap-2">
+          @if (instagram; as ig) {
+            <a
+              [href]="ig.url"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex h-11 items-center gap-2 whitespace-nowrap rounded-xl border border-white/40 bg-[linear-gradient(45deg,#f9ce34,#ee2a7b,#6228d7)] px-3 text-sm font-bold text-white shadow-lg shadow-black/30 transition-all duration-300 ease-in-out hover:-translate-y-1 hover:shadow-xl hover:brightness-110 active:scale-95 xl:px-4"
+              [attr.aria-label]="'Instagram ' + ig.handle"
+            >
+              <app-instagram-icon class="size-6" />
+              <span class="hidden xl:inline">{{ ig.handle }}</span>
+            </a>
+          }
+
           <a
             [href]="wa.link()"
             target="_blank"
@@ -107,6 +122,17 @@ import { Logo } from '../logo/logo';
             <app-whatsapp-icon class="size-5" />
             Consultar por WhatsApp
           </a>
+          @if (instagram; as ig) {
+            <a
+              [href]="ig.url"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="mt-3 flex items-center justify-center gap-3 rounded-xl border border-white/40 bg-[linear-gradient(45deg,#f9ce34,#ee2a7b,#6228d7)] px-5 py-4 font-bold tracking-wider text-white uppercase shadow-lg shadow-black/30 transition-all duration-300 ease-in-out hover:-translate-y-1 hover:brightness-110 active:scale-95"
+            >
+              <app-instagram-icon class="size-6" />
+              Instagram {{ ig.handle }}
+            </a>
+          }
         </div>
       }
     </header>
@@ -115,6 +141,7 @@ import { Logo } from '../logo/logo';
 export class Navbar {
   protected readonly wa = inject(WhatsappService);
   protected readonly cart = inject(CartService);
+  protected readonly instagram = SITE_CONFIG.social.find((s) => s.icon === 'instagram' && s.url);
   protected readonly open = signal(false);
   protected readonly solid = signal(false);
 

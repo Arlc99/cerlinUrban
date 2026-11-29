@@ -56,13 +56,13 @@ export class CartService {
     });
   }
 
-  add(product: Product, collection: Collection): void {
+  add(product: Product, collection: Collection, openPanel = true): void {
     this.lines.update((lines) => {
       const i = lines.findIndex((l) => l.product.id === product.id);
       if (i === -1) return [...lines, { product, collection, qty: 1 }];
       return lines.map((l, idx) => (idx === i ? { ...l, qty: l.qty + 1 } : l));
     });
-    this.open.set(true);
+    if (openPanel) this.open.set(true);
   }
 
   setQty(productId: string, qty: number): void {

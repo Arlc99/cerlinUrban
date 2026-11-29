@@ -30,5 +30,7 @@ export const SITE_CONFIG = {
   heroImage: 'images/collections/new-york/gorra_5.png' as string | null,
   /** Video 3D de la portada (fondo negro). Si es null se usa la foto o la ilustración. */
   heroVideo: 'videos/gorra-3d-2.mp4' as string | null,
+  /** Gorra del catálogo que aparece en el video de la portada (la que se agrega al carrito). */
+  heroProductId: 'ny-crema-verde',
   heroImageAlt: 'Gorra crema con visera verde oscuro girando en 3D',
 };
