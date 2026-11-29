@@ -10,7 +10,7 @@ export interface CartLine {
 
 const STORAGE_KEY = 'cerlinurban-cart';
 
-/** Precio por unidad según la cantidad total de gorras de la colección. */
+/** Precio por unidad según la cantidad total de gorras del carrito (de cualquier colección). */
 export function unitPriceFor(collection: Collection, totalQty: number): number {
   const tiers = [...collection.priceTiers].sort((a, b) => a.quantity - b.quantity);
   let price = tiers[0]?.unitPrice ?? 0;
@@ -27,18 +27,9 @@ export class CartService {
 
   readonly count = computed(() => this.lines().reduce((n, l) => n + l.qty, 0));
 
-  /** Cantidad total por colección (la escala de precios depende de ella). */
-  private readonly qtyByCollection = computed(() => {
-    const map = new Map<string, number>();
-    for (const l of this.lines()) {
-      map.set(l.collection.id, (map.get(l.collection.id) ?? 0) + l.qty);
-    }
-    return map;
-  });
-
   readonly priced = computed(() =>
     this.lines().map((l) => {
-      const unit = unitPriceFor(l.collection, this.qtyByCollection().get(l.collection.id) ?? 0);
+      const unit = unitPriceFor(l.collection, this.count());
       return { ...l, unit, subtotal: unit * l.qty };
     }),
   );
@@ -78,9 +69,9 @@ export class CartService {
     this.lines.set([]);
   }
 
-  /** Cuántas gorras faltan para llegar a la siguiente escala de precio de la colección. */
+  /** Cuántas gorras faltan para llegar a la siguiente escala de precio. */
   nextTier(collection: Collection): { missing: number; unitPrice: number } | null {
-    const qty = this.qtyByCollection().get(collection.id) ?? 0;
+    const qty = this.count();
     const next = [...collection.priceTiers]
       .sort((a, b) => a.quantity - b.quantity)
       .find((t) => t.quantity > qty);
@@ -88,14 +79,18 @@ export class CartService {
   }
 
   /** Enlace de WhatsApp con el pedido completo. */
-  checkoutLink(): string {
+  checkoutLink(ship?: { name: string; phone: string; cedula: string; department: string; city: string; address: string }): string {
     const fmt = (n: number) => '$' + n.toLocaleString('es-CO');
     const rows = this.priced().map(
       (l) =>
         `- ${l.qty} x ${l.product.name} (${l.collection.name}): ${fmt(l.unit)} c/u = ${fmt(l.subtotal)}`,
     );
     return this.wa.link(
-      ['Hola, quiero hacer este pedido en CerlinUrban:', ...rows, `Total: ${fmt(this.total())}`].join(
+      ['Hola, quiero hacer este pedido en CerlinUrban:', ...rows, `Total: ${fmt(this.total())}`,
+        ...(ship
+          ? ['', `Nombre: ${ship.name}`, `Cédula: ${ship.cedula}`, `Teléfono: ${ship.phone}`, `Entrega: ${ship.address}, ${ship.city}, ${ship.department}`]
+          : []),
+      ].join(
         '\n',
       ),
     );

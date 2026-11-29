@@ -8,6 +8,10 @@ export interface Payer {
   name: string;
   email: string;
   phone: string;
+  cedula: string;
+  department: string;
+  city: string;
+  address: string;
 }
 
 /** Lo que el servidor devuelve al crear la preferencia de pago. */
@@ -51,7 +55,17 @@ export class PaymentService {
           unit_price: l.unit,
           currency_id: SITE_CONFIG.payments.currency,
         })),
-        payer: { name: payer.name, email: payer.email, phone: { number: payer.phone } },
+        payer: {
+          name: payer.name,
+          email: payer.email,
+          phone: { number: payer.phone },
+          identification: { type: 'CC', number: payer.cedula },
+          address: { street_name: payer.address },
+        },
+        shipments: {
+          receiver_address: { street_name: payer.address, city_name: payer.city, state_name: payer.department },
+        },
+        metadata: { cedula: payer.cedula, department: payer.department, city: payer.city, address: payer.address },
         back_urls: {
           success: `${origin}/pago/resultado?status=approved`,
           pending: `${origin}/pago/resultado?status=pending`,
@@ -64,8 +78,8 @@ export class PaymentService {
         const res = await firstValueFrom(this.http.post<PreferenceResponse>(createPreferenceUrl, body));
         this.redirect(res?.init_point);
         return;
-      } catch (e) {
-        if (e === 'failed') throw e;
+      } catch {
+        // Sin servidor no se puede enviar el total: el link de pago abre con monto libre ($0).
         throw 'failed' satisfies PaymentError;
       }
     }

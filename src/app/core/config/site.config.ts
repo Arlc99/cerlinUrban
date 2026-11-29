@@ -33,7 +33,7 @@ export const SITE_CONFIG = {
    * Si ambos están vacíos, la página de pago avisa que aún no está activo y ofrece enviar el pedido por WhatsApp.
    */
   payments: {
-    createPreferenceUrl: '',
+    createPreferenceUrl: '/api/crear-pago',
     paymentLink: 'https://link.mercadopago.com.co/jualu',
     currency: 'COP',
   },

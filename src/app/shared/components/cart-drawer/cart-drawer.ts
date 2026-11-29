@@ -148,20 +148,12 @@ import { WhatsappIcon } from '../whatsapp-icon/whatsapp-icon';
 export class CartDrawer {
   protected readonly cart = inject(CartService);
 
-  /** Avisos de ahorro: cuántas gorras faltan para el siguiente precio por colección. */
+  /** Aviso de ahorro: cuántas gorras faltan para el siguiente precio (cuenta todo el carrito). */
   protected hints(): string[] {
-    const seen = new Set<string>();
-    const out: string[] = [];
-    for (const l of this.cart.priced()) {
-      if (seen.has(l.collection.id)) continue;
-      seen.add(l.collection.id);
-      const next = this.cart.nextTier(l.collection);
-      if (next) {
-        out.push(
-          `Agrega ${next.missing} más de ${l.collection.name} y pagas $${next.unitPrice.toLocaleString('es-CO')} c/u.`,
-        );
-      }
-    }
-    return out;
+    const first = this.cart.priced()[0];
+    const next = first && this.cart.nextTier(first.collection);
+    return next
+      ? [`Agrega ${next.missing} más y pagas ${next.unitPrice.toLocaleString('es-CO')} c/u en todas tus gorras.`]
+      : [];
   }
 }
