@@ -1,6 +1,9 @@
 /** Color de muestra (hex) por nombre de color. Añadir aquí los nombres nuevos que aparezcan en `colorNames`. */
 export const COLOR_SWATCHES: Record<string, string> = {
   Arena: '#c9b48a',
+  Beige: '#d9c79a',
+  Azul: '#2f3fb0',
+  Camuflado: '#5b6350',
   Crema: '#efe9da',
   Gris: '#8d9094',
   Negro: '#111113',

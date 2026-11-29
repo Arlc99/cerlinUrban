@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
-import { Home } from './features/home/home';
+import { RouterOutlet } from '@angular/router';
 import { CartDrawer } from './shared/components/cart-drawer/cart-drawer';
 import { ProductModal } from './shared/components/product-modal/product-modal';
 import { Footer } from './shared/components/footer/footer';
@@ -8,12 +8,12 @@ import { WhatsappButton } from './shared/components/whatsapp-button/whatsapp-but
 
 @Component({
   selector: 'app-root',
-  imports: [CartDrawer, ProductModal, Navbar, Home, Footer, WhatsappButton],
+  imports: [CartDrawer, ProductModal, Navbar, RouterOutlet, Footer, WhatsappButton],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <app-navbar />
     <main>
-      <app-home />
+      <router-outlet />
     </main>
     <app-footer />
     <app-whatsapp-button />

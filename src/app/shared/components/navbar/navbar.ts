@@ -1,5 +1,6 @@
 import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
 import { LucideMenu, LucideShoppingBag, LucideX } from '@lucide/angular';
+import { RouterLink } from '@angular/router';
 import { CartService } from '../../../core/services/cart.service';
 import { SITE_CONFIG } from '../../../core/config/site.config';
 import { InstagramIcon } from '../instagram-icon/instagram-icon';
@@ -9,7 +10,7 @@ import { Logo } from '../logo/logo';
 
 @Component({
   selector: 'app-navbar',
-  imports: [LucideMenu, LucideShoppingBag, LucideX, WhatsappIcon, InstagramIcon, Logo],
+  imports: [RouterLink, LucideMenu, LucideShoppingBag, LucideX, WhatsappIcon, InstagramIcon, Logo],
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: {
     '(window:scroll)': 'onScroll()',
@@ -25,7 +26,7 @@ import { Logo } from '../logo/logo';
         aria-label="Principal"
       >
         <a
-          href="#inicio"
+          routerLink="/" fragment="inicio"
           class="flex items-center gap-2.5 font-display text-2xl tracking-wider transition-all duration-300 ease-in-out hover:opacity-70"
           aria-label="CerlinUrban, ir al inicio"
           (click)="open.set(false)"
@@ -35,10 +36,10 @@ import { Logo } from '../logo/logo';
         </a>
 
         <ul class="hidden items-center gap-6 xl:gap-8 lg:flex">
-          @for (link of links; track link.href) {
+          @for (link of links; track link.fragment) {
             <li>
               <a
-                [href]="link.href"
+                routerLink="/" [fragment]="link.fragment"
                 class="inline-block text-sm font-semibold tracking-wider whitespace-nowrap uppercase underline-offset-8 transition-all duration-300 ease-in-out hover:scale-105 hover:text-signal hover:underline"
                 >{{ link.label }}</a
               >
@@ -102,10 +103,10 @@ import { Logo } from '../logo/logo';
       @if (open()) {
         <div id="menu-movil" class="border-t border-white/10 bg-ink px-4 pt-2 pb-6 lg:hidden">
           <ul class="flex flex-col">
-            @for (link of links; track link.href) {
+            @for (link of links; track link.fragment) {
               <li>
                 <a
-                  [href]="link.href"
+                  routerLink="/" [fragment]="link.fragment"
                   class="block border-b border-white/10 py-4 font-display text-3xl tracking-wide uppercase transition-all duration-300 ease-in-out hover:pl-2 hover:text-signal"
                   (click)="open.set(false)"
                   >{{ link.label }}</a
@@ -146,10 +147,9 @@ export class Navbar {
   protected readonly solid = signal(false);
 
   protected readonly links = [
-    { label: 'Inicio', href: '#inicio' },
-    { label: 'Catálogo', href: '#catalogo' },
-    { label: 'Sobre nosotros', href: '#nosotros' },
-    { label: 'Contacto', href: '#contacto' },
+    { label: 'Inicio', fragment: 'inicio' },
+    { label: 'Catálogo', fragment: 'catalogo' },
+    { label: 'Contacto', fragment: 'contacto' },
   ];
 
   protected onScroll(): void {

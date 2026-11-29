@@ -29,7 +29,9 @@ const E = {
   land: ((t) => 0.55 * Math.sin((t * Math.PI) / 2) + 0.45 * (1 - (1 - t) ** 3)) as Ease,
   in3s: ((t) => 1.6 * t ** 3 - 0.6 * t ** 4) as Ease,
 };
-const wait = (ms: number) => new Promise<void>((r) => setTimeout(r, ms));
+/** Factor de lentitud de todos los movimientos de la portada (1 = velocidad original del diseño). */
+const SLOW = 1.8;
+const wait = (ms: number) => new Promise<void>((r) => setTimeout(r, ms * SLOW));
 
 /** Tonos de fondo de las variantes (oscuros, derivados de la paleta, para que el video con fondo negro se funda). */
 const BACKGROUNDS = ['#1a1b1f', '#2b180d', '#1f2630'];
@@ -67,7 +69,7 @@ const POS = {
     desc: 'left:calc(20*var(--u));top:calc(662*var(--u));width:calc(350*var(--u));font-size:max(11px,calc(14.5*var(--u)))',
     arrows: 'left:calc(198*var(--u));top:calc(610*var(--u));gap:calc(12*var(--u))',
     arrow: 'width:max(30px,calc(36*var(--u)));height:max(30px,calc(36*var(--u)))',
-    bar: 'left:calc(50% - 195*var(--u));width:calc(390*var(--u));top:calc(744*var(--u));padding:0 calc(20*var(--u));row-gap:calc(12*var(--u))',
+    bar: 'left:calc(50% - 195*var(--u));width:calc(390*var(--u));top:calc(744*var(--u));padding:0 calc(84*var(--u)) 0 calc(20*var(--u));row-gap:calc(12*var(--u))',
     pillBtn: 'height:max(30px,calc(44*var(--u)));padding:0 calc(20*var(--u));font-size:max(12px,calc(15*var(--u)))',
     price: 'font-size:calc(32*var(--u))',
     step: 'margin-left:auto;gap:calc(12*var(--u))',
@@ -96,7 +98,7 @@ type GeoKey = keyof (typeof POS)['d'];
     <section
       id="inicio"
       #sec
-      class="group/hero relative h-svh min-h-[560px] touch-pan-y overflow-hidden text-white select-none transition-[background-color] duration-[900ms] ease-[cubic-bezier(.25,.1,.25,1)]"
+      class="group/hero relative h-svh min-h-[560px] touch-pan-y overflow-hidden text-white select-none transition-[background-color] duration-[1600ms] ease-[cubic-bezier(.25,.1,.25,1)]"
       [class.cursor-grabbing]="dragging()"
       style="background-color: var(--bg, #1a1b1f)"
       [attr.data-l]="layout()"
@@ -171,19 +173,19 @@ type GeoKey = keyof (typeof POS)['d'];
       <!-- Barra de compra -->
       <div #bar class="absolute z-20 flex flex-wrap items-center" [style]="geo('bar')" style="opacity: 0">
         <div class="order-3 flex items-center group-data-[l=d]/hero:order-none" [style]="geo('left')">
-          <a href="#catalogo" class="spring inline-flex items-center rounded-full bg-white/[.16] font-normal whitespace-nowrap hover:scale-105 hover:bg-white/[.24]" [style]="geo('pillBtn')">Explorar colección</a>
-          <a [href]="wa.link()" target="_blank" rel="noopener noreferrer" class="spring inline-flex items-center gap-2 rounded-full bg-white/[.16] font-normal whitespace-nowrap hover:scale-105 hover:bg-white/[.24]" [style]="geo('pillBtn')" aria-label="Escribir por WhatsApp">
+          <a href="#catalogo" class="spring inline-flex items-center rounded-full bg-white/[.16] font-normal whitespace-nowrap hover:scale-105 hover:bg-white/[.24]" [style]="geo('pillBtn')"><span class="group-data-[l=p]/hero:hidden">Explorar colección</span><span class="hidden group-data-[l=p]/hero:inline">Colección</span></a>
+          <a [href]="wa.link()" target="_blank" rel="noopener noreferrer" class="spring inline-flex items-center gap-2 rounded-full bg-white/[.16] font-normal whitespace-nowrap hover:scale-105 hover:bg-white/[.24] group-data-[l=p]/hero:hidden" [style]="geo('pillBtn')" aria-label="Escribir por WhatsApp">
             <app-whatsapp-icon class="size-[1.15em]" />
             <span class="hidden sm:inline">WhatsApp</span>
           </a>
           @if (instagram; as ig) {
-            <a [href]="ig.url" target="_blank" rel="noopener noreferrer" class="spring inline-flex shrink-0 items-center justify-center rounded-full bg-[linear-gradient(45deg,#f9ce34,#ee2a7b,#6228d7)] hover:scale-110" [style]="geo('stepBtn')" [attr.aria-label]="'Instagram ' + ig.handle">
+            <a [href]="ig.url" target="_blank" rel="noopener noreferrer" class="spring inline-flex shrink-0 items-center justify-center rounded-full bg-[linear-gradient(45deg,#f9ce34,#ee2a7b,#6228d7)] hover:scale-110 group-data-[l=p]/hero:hidden" [style]="geo('stepBtn')" [attr.aria-label]="'Instagram ' + ig.handle">
               <app-instagram-icon class="size-[52%]" />
             </a>
           }
         </div>
 
-        <p class="order-1 font-medium tracking-[-.02em] group-data-[l=d]/hero:absolute group-data-[l=d]/hero:left-1/2 group-data-[l=d]/hero:-translate-x-1/2" [style]="geo('price')">{{ price() }}</p>
+        <p class="order-1 leading-none font-medium tracking-[-.02em] group-data-[l=d]/hero:absolute group-data-[l=d]/hero:left-1/2 group-data-[l=d]/hero:-translate-x-1/2" [style]="geo('price')">{{ price() }}</p>
 
         <div class="order-2 flex items-center group-data-[l=d]/hero:order-none" [style]="geo('step')">
           <button type="button" class="spring inline-flex items-center justify-center rounded-full bg-white/[.16] hover:scale-110 hover:bg-white/[.26]" [style]="geo('stepBtn')" aria-label="Quitar una unidad" (click)="setQty(qty() - 1)">
@@ -203,7 +205,7 @@ type GeoKey = keyof (typeof POS)['d'];
           (click)="buyNow()"
         >
           <svg lucideShoppingBag class="size-[1.1em]" aria-hidden="true"></svg>
-          Agregar al carrito
+          <span class="group-data-[l=p]/hero:hidden">Agregar al carrito</span><span class="hidden group-data-[l=p]/hero:inline">Al carrito</span>
         </button>
       </div>
 
@@ -355,7 +357,8 @@ export class Hero {
 
   // ---------- Motor ----------
   /** Interpola con easing. Siempre termina (respaldo por tiempo si la página está oculta). */
-  private tween(ms: number, cb: (e: number, raw: number) => void, ease: Ease = E.out3): Promise<void> {
+  private tween(baseMs: number, cb: (e: number, raw: number) => void, ease: Ease = E.out3): Promise<void> {
+    const ms = baseMs * SLOW;
     return new Promise((resolve) => {
       let done = false;
       const finish = () => {
@@ -486,7 +489,7 @@ export class Hero {
     this.autoTimer = setTimeout(() => {
       if (this.busy || this.down || !this.inView || document.hidden) return this.arm(600);
       void this.switchTo((this.index() + 1) % 3);
-    }, delay);
+    }, delay * 1.3);
   }
 
   protected go(dir: number): void {

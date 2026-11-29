@@ -1,4 +1,5 @@
 import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
+import { RouterLink } from '@angular/router';
 import { WhatsappIcon } from '../whatsapp-icon/whatsapp-icon';
 import { SITE_CONFIG } from '../../../core/config/site.config';
 import { WhatsappService } from '../../../core/services/whatsapp.service';
@@ -7,7 +8,7 @@ import { Logo } from '../logo/logo';
 
 @Component({
   selector: 'app-footer',
-  imports: [WhatsappIcon, InstagramIcon, Logo],
+  imports: [RouterLink, WhatsappIcon, InstagramIcon, Logo],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <footer class="border-t border-white/10 bg-ink">
@@ -25,9 +26,9 @@ import { Logo } from '../logo/logo';
         <nav aria-label="Pie de página">
           <p class="mb-4 text-xs font-bold tracking-widest text-muted uppercase">Navegación</p>
           <ul class="space-y-2 text-sm">
-            @for (link of links; track link.href) {
+            @for (link of links; track link.fragment) {
               <li>
-                <a [href]="link.href" class="inline-block underline-offset-4 transition-all duration-300 ease-in-out hover:translate-x-1 hover:text-signal hover:underline">{{ link.label }}</a>
+                <a routerLink="/" [fragment]="link.fragment" class="inline-block underline-offset-4 transition-all duration-300 ease-in-out hover:translate-x-1 hover:text-signal hover:underline">{{ link.label }}</a>
               </li>
             }
           </ul>
@@ -117,9 +118,8 @@ export class Footer {
   protected readonly social = SITE_CONFIG.social.filter((s) => !!s.url);
   protected readonly year = new Date().getFullYear();
   protected readonly links = [
-    { label: 'Inicio', href: '#inicio' },
-    { label: 'Catálogo', href: '#catalogo' },
-    { label: 'Sobre nosotros', href: '#nosotros' },
-    { label: 'Contacto', href: '#contacto' },
+    { label: 'Inicio', fragment: 'inicio' },
+    { label: 'Catálogo', fragment: 'catalogo' },
+    { label: 'Contacto', fragment: 'contacto' },
   ];
 }

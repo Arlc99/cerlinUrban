@@ -1,12 +1,13 @@
 import { CurrencyPipe } from '@angular/common';
 import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { LucideMinus, LucidePlus, LucideShoppingBag, LucideTrash2, LucideX } from '@lucide/angular';
+import { RouterLink } from '@angular/router';
 import { CartService } from '../../../core/services/cart.service';
 import { WhatsappIcon } from '../whatsapp-icon/whatsapp-icon';
 
 @Component({
   selector: 'app-cart-drawer',
-  imports: [CurrencyPipe, LucideMinus, LucidePlus, LucideShoppingBag, LucideTrash2, LucideX, WhatsappIcon],
+  imports: [RouterLink, CurrencyPipe, LucideMinus, LucidePlus, LucideShoppingBag, LucideTrash2, LucideX, WhatsappIcon],
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: { '(document:keydown.escape)': 'cart.open.set(false)' },
   template: `
@@ -103,6 +104,13 @@ import { WhatsappIcon } from '../whatsapp-icon/whatsapp-icon';
                   {{ cart.total() | currency: 'COP' : 'symbol-narrow' : '1.0-0' }}
                 </span>
               </div>
+              <a
+                routerLink="/pago"
+                class="flex items-center justify-center gap-2 rounded-xl border border-white/40 bg-[#009ee3] px-5 py-4 font-bold tracking-wide text-white shadow-lg shadow-black/30 transition-all duration-300 ease-in-out hover:-translate-y-1 hover:bg-[#0b8ccc] active:scale-95"
+                (click)="cart.open.set(false)"
+              >
+                Pagar con Mercado Pago
+              </a>
               <a
                 [href]="cart.checkoutLink()"
                 target="_blank"

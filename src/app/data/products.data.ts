@@ -16,9 +16,21 @@ export const COLLECTIONS: Collection[] = [
       { quantity: 6, unitPrice: 35000 },
     ],
   },
+  {
+    id: 'sport',
+    name: 'Sport',
+    description: 'Gorras tipo trucker con malla trasera y perfil deportivo, ligeras y ventiladas.',
+    // PRECIOS PROVISIONALES (iguales a New York): reemplazar por los reales de la colección Sport.
+    priceTiers: [
+      { quantity: 1, unitPrice: 45000 },
+      { quantity: 3, unitPrice: 40000 },
+      { quantity: 6, unitPrice: 35000 },
+    ],
+  },
 ];
 
 const NY = 'images/collections/new-york';
+const SPORT = 'images/collections/sport';
 
 export const PRODUCTS: Product[] = [
   {
@@ -76,5 +88,47 @@ export const PRODUCTS: Product[] = [
     imageAlt: 'Gorra crema con visera verde oscuro, vista frontal',
     colors: { body: '#efe9da', brim: '#0f4a2a', accent: '#0f4a2a' },
     isNew: true,
+  },
+  {
+    id: 'sport-azul-malla',
+    collectionId: 'sport',
+    name: 'Azul Malla',
+    description: 'Frente azul con parche bordado y malla beige atrás para mayor ventilación.',
+    colorNames: ['Azul', 'Beige'],
+    image: `${SPORT}/sport_1.webp`,
+    imageAlt: 'Gorra trucker azul con malla beige, vista frontal y trasera',
+    colors: { body: '#2f3fb0', brim: '#2f3fb0', accent: '#d9c79a' },
+    isNew: true,
+  },
+  {
+    id: 'sport-camuflada',
+    collectionId: 'sport',
+    name: 'Camuflada',
+    description: 'Estampado camuflado en tonos verde grisáceo con malla negra trasera.',
+    colorNames: ['Camuflado', 'Negro'],
+    image: `${SPORT}/sport_2.webp`,
+    imageAlt: 'Dos gorras trucker camufladas con malla negra',
+    colors: { body: '#5b6350', brim: '#5b6350', accent: '#f1ede4' },
+    isNew: true,
+  },
+  {
+    id: 'sport-arena-malla',
+    collectionId: 'sport',
+    name: 'Arena Malla',
+    description: 'Frente crema con parche bordado en blanco y negro y malla color arena.',
+    colorNames: ['Crema', 'Arena'],
+    image: `${SPORT}/sport_3.webp`,
+    imageAlt: 'Gorra trucker crema con malla color arena, vista frontal y trasera',
+    colors: { body: '#efe3c4', brim: '#efe3c4', accent: '#1a1b1f' },
+  },
+  {
+    id: 'sport-azul-rally',
+    collectionId: 'sport',
+    name: 'Azul Rally',
+    description: 'Azul intenso con franja naranja y detalles en blanco, de perfil alto.',
+    colorNames: ['Azul', 'Naranja'],
+    image: `${SPORT}/sport_4.webp`,
+    imageAlt: 'Gorra azul con franja naranja y estampados blancos',
+    colors: { body: '#2f3fb0', brim: '#2f3fb0', accent: '#ff5f00' },
   },
 ];
